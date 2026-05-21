@@ -63,7 +63,10 @@ export class Inventory {
       el.dataset.itemId = item.id;
 
       // Item icon (text placeholder)
-      el.innerHTML = `<span style="font-size: 24px;">${this.getItemEmoji(item.id)}</span>`;
+      const span = document.createElement('span');
+      span.style.fontSize = '24px';
+      span.textContent = this.getItemEmoji(item.id);
+      el.appendChild(span);
 
       // Click to select
       el.addEventListener('click', () => this.selectItem(item, el));
